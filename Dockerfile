@@ -8,7 +8,7 @@ RUN go mod download
 ENV CGO_ENABLED=0
 ARG version
 RUN echo "$version" > ./internal/utils/VERSION
-RUN cd /build/cmd/reactroles && go build -a -o /build/reactroles
+RUN cd /build/cmd/reactroles && go build -tags timetzdata -a -o /build/reactroles
 
 # Create the output container from the built image.
 FROM scratch

@@ -44,6 +44,7 @@ jobs:
     outputs:
       sha_short: ${{ steps.get_sha.outputs.sha_short }}
       version: ${{ steps.get_version.outputs.version }}
+      image: ${{ steps.get_image.outputs.image }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +53,10 @@ jobs:
       - name: Set outputs
         id: get_sha
         run: echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Set lowercase GHCR image name
+        id: get_image
+        run: echo "image=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
 
       - uses: paulhatch/semantic-version@v5.4.0
         id: get_version
@@ -70,14 +75,13 @@ jobs:
       - prepare
     uses: ./.github/workflows/container-build.yaml
     secrets:
-      registry_username: ${{ secrets.DOCKERHUB_USERNAME }}
-      registry_token: ${{ secrets.DOCKERHUB_TOKEN }}
+      registry_username: ${{ github.actor }}
+      registry_token: ${{ secrets.GITHUB_TOKEN }}
     with:
-      registry_host: docker.io
-      registry_image: docker.io/zaptross/reactroles
+      registry_host: ghcr.io
+      registry_image: ${{ needs.prepare.outputs.image }}
       platforms: '["linux/amd64", "linux/arm64", "linux/arm/v7"]'
       push: ${{ github.ref == 'refs/heads/main' }}
-      push_environment: ${{ github.ref == 'refs/heads/main' && 'Image Build' || '' }}
       build_args: |
         version="${{ needs.prepare.outputs.version }} \(${{ needs.prepare.outputs.sha_short }}\)"
       tags: |
