@@ -6,6 +6,17 @@ import (
 
 func (client *DiscordGoClient) GetOnInteractionHandler() func(*discordgo.Session, *discordgo.InteractionCreate) {
 	return func(s *discordgo.Session, i *discordgo.InteractionCreate) {
+		if i.GuildID == "" || i.Member == nil {
+			s.InteractionRespond(i.Interaction, &discordgo.InteractionResponse{
+				Type: discordgo.InteractionResponseChannelMessageWithSource,
+				Data: &discordgo.InteractionResponseData{
+					Content: "React Roles commands can only be used inside a server.",
+					Flags:   discordgo.MessageFlagsEphemeral,
+				},
+			})
+			return
+		}
+
 		working := ":gear: Working..."
 		s.InteractionRespond(i.Interaction, &discordgo.InteractionResponse{
 			Type: discordgo.InteractionResponseChannelMessageWithSource,
@@ -45,9 +56,11 @@ func (client *DiscordGoClient) GetOnInteractionHandler() func(*discordgo.Session
 }
 
 func (client *DiscordGoClient) GetSlashCommand() *discordgo.ApplicationCommand {
+	dmPermission := false
 	return &discordgo.ApplicationCommand{
-		Name:        "role",
-		Description: "Manage roles",
+		Name:         "role",
+		Description:  "Manage roles",
+		DMPermission: &dmPermission,
 		Options: []*discordgo.ApplicationCommandOption{
 			addRoleSlashCommand(),
 			removeRoleSlashCommand(),

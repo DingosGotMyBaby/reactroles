@@ -45,7 +45,7 @@ func handleRemoveAction(params RoleCommandParams) {
 		return
 	}
 
-	id := params.Client.db.RoleGetIdByName(removeRoleParams.Name)
+	id := params.Client.db.RoleGetIdByName(removeRoleParams.Name, params.GuildID())
 	role := params.Client.db.RoleGetById(id, params.GuildID())
 
 	deleteErr := params.Session.GuildRoleDelete(params.GuildID(), id)

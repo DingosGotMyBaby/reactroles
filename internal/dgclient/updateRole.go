@@ -25,6 +25,10 @@ func updateRoleHelp() string {
 func validateParamsForUpdate(params RoleCommandParams) (validUpdateParams, error) {
 	updateParams := validUpdateParams{}
 
+	if !validateUserHasRole(params.Session, params.GuildID(), params.AuthorID(), params.Server.RoleUpdateRoleID) {
+		return updateParams, errors.New("you do not have permission to update roles")
+	}
+
 	if len(params.Rest) < 3 {
 		return updateParams, errors.New("not enough arguments")
 	}
@@ -64,7 +68,7 @@ func handleUpdateAction(params RoleCommandParams) {
 		return
 	}
 
-	role := params.Client.db.GetRoleByName(updateParams.RoleName)
+	role := params.Client.db.GetRoleByName(updateParams.RoleName, params.GuildID())
 
 	if role.Name == "" {
 		params.Reply(fmt.Sprintf("⚠ Error: %s %s %s", "Role", updateParams.RoleName, "not found"))

@@ -16,21 +16,21 @@ type Role struct {
 	TextChannelID  string
 }
 
-func (db *ReactRolesDatabase) RoleGetIdByEmoji(emoji string) string {
+func (db *ReactRolesDatabase) RoleGetIdByEmoji(emoji string, guildId string) string {
 	var role Role
-	db.DB.Where("emoji = ?", emoji).First(&role)
+	db.DB.Where("emoji = ? AND guild_id = ?", emoji, guildId).First(&role)
 	return role.ID
 }
 
-func (db *ReactRolesDatabase) RoleGetIdByName(name string) string {
+func (db *ReactRolesDatabase) RoleGetIdByName(name string, guildId string) string {
 	var role Role
-	db.DB.Where("name = ?", name).First(&role)
+	db.DB.Where("name = ? AND guild_id = ?", name, guildId).First(&role)
 	return role.ID
 }
 
-func (db *ReactRolesDatabase) GetRoleByName(name string) Role {
+func (db *ReactRolesDatabase) GetRoleByName(name string, guildId string) Role {
 	var role Role
-	db.DB.Where("name = ?", name).First(&role)
+	db.DB.Where("name = ? AND guild_id = ?", name, guildId).First(&role)
 	return role
 }
 

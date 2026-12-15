@@ -39,7 +39,7 @@ func (client *DiscordGoClient) GetOnReactionAddHandler() func(*discordgo.Session
 			return
 		}
 
-		roleErr := s.GuildMemberRoleAdd(m.GuildID, m.UserID, client.db.RoleGetIdByEmoji(m.Emoji.Name))
+		roleErr := s.GuildMemberRoleAdd(m.GuildID, m.UserID, client.db.RoleGetIdByEmoji(m.Emoji.Name, m.GuildID))
 
 		if roleErr != nil {
 			log.Println(roleErr.Error())
@@ -76,7 +76,7 @@ func (client *DiscordGoClient) GetOnReactionRemoveHandler() func(*discordgo.Sess
 			return
 		}
 
-		roleErr := s.GuildMemberRoleRemove(m.GuildID, m.UserID, client.db.RoleGetIdByEmoji(m.Emoji.Name))
+		roleErr := s.GuildMemberRoleRemove(m.GuildID, m.UserID, client.db.RoleGetIdByEmoji(m.Emoji.Name, m.GuildID))
 
 		if roleErr != nil {
 			log.Println(roleErr.Error())
