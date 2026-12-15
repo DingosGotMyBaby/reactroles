@@ -4,7 +4,7 @@ go 1.26.5
 
 require (
 	github.com/bwmarrin/discordgo v0.29.0
-	gorm.io/gorm v1.31.1
+	gorm.io/gorm v1.31.2
 )
 
 require (
