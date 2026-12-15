@@ -59,7 +59,7 @@ jobs:
         id: get_image
         run: echo "image=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
 
-      - uses: paulhatch/semantic-version@v5.4.0
+      - uses: paulhatch/semantic-version@v6.0.7
         id: get_version
         with:
           tag_prefix: "v"
